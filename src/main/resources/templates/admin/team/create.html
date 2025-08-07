@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body layout:fragment="layout">
+<form class="container" method="post" action="/admin/team/create">
+    <div>
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}"  />
+        <input name="fullName" type="text" class="form-control" placeholder="Name" required/>
+        <input name="designation" type="text" class="form-control" placeholder="Designation" required/>
+        <input name="imageUrl" type="text" class="form-control" placeholder="Image" required/>
+        <input type="submit" value="Create" class="btn btn-success my-3">
+    </div>
+</form>
+</body>
+</html>

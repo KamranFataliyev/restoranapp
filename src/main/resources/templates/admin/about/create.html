@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:type="http://www.w3.org/1999/xhtml"
+        layout:decorate="~{admin/layout}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>About Page</title>
+</head>
+<body layout:fragment="layout">
+
+<div class="container">
+    <h2 class="mt-4 mb-3">CreateAbout</h2>
+
+    <form method="post" action="/admin/about/create" enctype="multipart/form-data">
+        <div class="mb-3">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}"  />
+            <label for="title" class="form-label">Title</label>
+            <input id="title" name="title" type="text" class="form-control" placeholder="Enter title" required/>
+
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input id="description" name="description" type="text" class="form-control" placeholder="Enter description" required/>
+        </div>
+
+        <div class="mb-3">
+            <label for="experienceYears" class="form-label">Experience Years</label>
+            <input id="experienceYears" name="experienceYears" type="number" class="form-control" placeholder="Enter experience years" required/>
+        </div>
+
+        <div class="mb-3">
+            <label for="masterChefs" class="form-label">Master Chefs</label>
+            <input id="masterChefs" name="masterChefs" type="number" class="form-control" placeholder="Enter number of master chefs" required/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload Images</label>
+            <input name="images" type="text" class="form-control" placeholder="Image" required/>
+
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Create</button>
+    </form>
+</div>
+
+</body>
+</html>

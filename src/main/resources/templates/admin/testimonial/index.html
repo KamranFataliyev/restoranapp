@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{admin/layout}"
+
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+</head>
+<body layout:fragment="layout">
+<div class="container-fluid">
+    <h1>Testimonial Page</h1>
+    <a href="/admin/testimonial/create" class="btn btn-outline-primary my-3">
+        <i class="bi bi-plus-lg"></i> Create
+    </a>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">ClientName</th>
+            <th scope="col">Profession</th>
+            <th scope="col">Review</th>
+            <th scope="col">ImageUrl</th>
+            <th scope="col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="testimonial : ${testimonials}">
+            <th th:text="${testimonial.id}" scope="row">1</th>
+            <td th:text="${testimonial.clientName}">Mark</td>
+            <td th:text="${testimonial.profession}">Otto</td>
+            <td th:text="${testimonial.review}">Otto</td>
+            <td>
+                <img width="80" height="80" th:src="${testimonial.imageUrl}">
+            </td>
+            <td>
+                <a class="btn btn-warning" th:href="'/admin/testimonial/edit/'+${testimonial.id}">Edit</a>
+                <a class="btn btn-danger" th:href="'/admin/testimonial/remove/'+${testimonial.id}">Remove</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
